@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.Accordion?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.web.WebView?>
+
+<Accordion fx:id="parent" prefHeight="549.0" prefWidth="653.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="equationexplorer.FXML_EquExp_Controller">
+  <panes>
+    <TitledPane fx:id="Parabola" animated="false" text="Parabola Explorer">
+         <content>
+          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+               <children>
+                  <HBox prefHeight="500.0" prefWidth="640.0" style="-fx-background-color: ffffff;">
+                     <children>
+                        <GridPane maxWidth="150.0" minWidth="150.0" prefWidth="150.0" style="-fx-background-color: ffffff;">
+                          <columnConstraints>
+                              <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                          </columnConstraints>
+                          <rowConstraints>
+                              <RowConstraints maxHeight="40.0" minHeight="40.0" prefHeight="40.0" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="40.0" minHeight="40.0" prefHeight="40.0" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="50.0" minHeight="50.0" prefHeight="50.0" vgrow="SOMETIMES" />
+                            <RowConstraints maxHeight="50.0" minHeight="50.0" prefHeight="50.0" vgrow="SOMETIMES" />
+                            <RowConstraints maxHeight="50.0" minHeight="50.0" prefHeight="50.0" vgrow="SOMETIMES" />
+                            <RowConstraints maxHeight="50.0" minHeight="50.0" prefHeight="50.0" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="40.0" minHeight="30.0" prefHeight="40.0" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="40.0" minHeight="30.0" prefHeight="40.0" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="40.0" minHeight="30.0" prefHeight="40.0" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="226.0" minHeight="25.0" prefHeight="21.0" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="40.0" minHeight="40.0" prefHeight="40.0" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="226.0" minHeight="10.0" prefHeight="79.0" vgrow="SOMETIMES" />
+                          </rowConstraints>
+                           <children>
+                              <WebView fx:id="html_PE_Equation" maxHeight="40.0" minHeight="40.0" prefHeight="40.0" prefWidth="150.0" GridPane.columnSpan="3" />
+                              <RadioButton fx:id="rb_PE_GeneralForm" mnemonicParsing="false" onAction="#PE_redraw" selected="true" text="General Form" translateX="10.0" GridPane.columnSpan="3" GridPane.rowIndex="1" />
+                              <ImageView fitHeight="48.0" fitWidth="48.0" onMouseClicked="#PE_moveUp" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                 <image>
+                                    <Image url="@image/navigation-up.png" />
+                                 </image>
+                              </ImageView>
+                              <ImageView fitHeight="48.0" fitWidth="48.0" onMouseClicked="#PE_moveLeft" pickOnBounds="true" preserveRatio="true" GridPane.rowIndex="3">
+                                 <image>
+                                    <Image url="@image/navigation-left-1.png" />
+                                 </image>
+                              </ImageView>
+                              <ImageView fitHeight="48.0" fitWidth="48.0" onMouseClicked="#PE_moveRight" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.rowIndex="3">
+                                 <image>
+                                    <Image url="@image/navigation-right-1.png" />
+                                 </image>
+                              </ImageView>
+                              <ImageView fitHeight="48.0" fitWidth="48.0" onMouseClicked="#PE_moveDown" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                                 <image>
+                                    <Image url="@image/navigation-down.png" />
+                                 </image>
+                              </ImageView>
+                              <ImageView fitHeight="48.0" fitWidth="48.0" onMouseClicked="#PE_home" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                                 <image>
+                                    <Image url="@image/house-2.png" />
+                                 </image>
+                              </ImageView>
+                              <ImageView fitHeight="48.0" fitWidth="48.0" onMouseClicked="#PE_expand" pickOnBounds="true" preserveRatio="true" GridPane.rowIndex="5">
+                                 <image>
+                                    <Image url="@image/expand-horizontal-3.png" />
+                                 </image>
+                              </ImageView>
+                              <ImageView fitHeight="48.0" fitWidth="48.0" onMouseClicked="#PE_shrink" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.rowIndex="5">
+                                 <image>
+                                    <Image url="@image/shrink-horizontal-3.png" />
+                                 </image>
+                              </ImageView>
+                              <RadioButton fx:id="rb_PE_HideLabels" mnemonicParsing="false" onAction="#PE_redraw" text="Hide Labels" translateX="10.0" GridPane.columnSpan="3" GridPane.rowIndex="6" />
+                              <RadioButton fx:id="rb_PE_ShowOriginal" mnemonicParsing="false" onAction="#PE_redraw" text="Show Original" translateX="10.0" GridPane.columnSpan="3" GridPane.rowIndex="7" />
+                              <RadioButton fx:id="rb_PE_ShowArea" mnemonicParsing="false" onAction="#PE_Area" prefHeight="17.0" prefWidth="90.0" text="Show Area" translateX="10.0" GridPane.columnSpan="3" GridPane.rowIndex="8" />
+                              <RadioButton fx:id="rb_PE_ColourArea" disable="true" mnemonicParsing="false" onAction="#PE_ColourArea" text="Colour Area" translateX="10.0" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.rowIndex="9" />
+                              <Slider fx:id="sl_PE_Point" blockIncrement="0.01" majorTickUnit="1.0" max="5.0" min="-5.0" minorTickCount="1" showTickLabels="true" showTickMarks="true" value="-5.0" GridPane.columnSpan="2147483647" GridPane.rowIndex="10" />
+                           </children>
+                        </GridPane>
+                        <Canvas fx:id="PE_canvas" height="500.0" width="500.0" />
+                     </children>
+                  </HBox>
+               </children>
+            </AnchorPane>
+         </content>
+      </TitledPane>
+    <TitledPane animated="false" expanded="false" text="Sine Explorer">
+         <content>
+            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+               <children>
+                  <HBox prefHeight="500.0" prefWidth="640.0" style="-fx-background-color: ffffff;">
+                     <children>
+                        <GridPane maxWidth="150.0" minWidth="150.0" prefWidth="150.0" style="-fx-background-color: ffffff;">
+                           <columnConstraints>
+                              <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                              <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                              <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                           </columnConstraints>
+                           <rowConstraints>
+                              <RowConstraints maxHeight="40.0" minHeight="25.0" prefHeight="25.0" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="65.0" minHeight="50.0" prefHeight="65.0" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="50.0" minHeight="50.0" prefHeight="50.0" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="50.0" minHeight="50.0" prefHeight="50.0" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="50.0" minHeight="40.0" prefHeight="40.0" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="56.0" minHeight="50.0" prefHeight="54.0" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="50.0" minHeight="36.0" prefHeight="36.0" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="47.0" minHeight="40.0" prefHeight="47.0" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="40.0" minHeight="40.0" prefHeight="40.0" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="40.0" minHeight="40.0" prefHeight="40.0" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="226.0" minHeight="10.0" prefHeight="226.0" vgrow="SOMETIMES" />
+                           </rowConstraints>
+                           <children>
+                              <WebView fx:id="html_SE_Equation" maxHeight="40.0" minHeight="40.0" prefHeight="40.0" prefWidth="150.0" GridPane.columnSpan="3" />
+                              <ImageView fitHeight="48.0" fitWidth="48.0" onMouseClicked="#SE_moveUp" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                 <image>
+                                    <Image url="@image/navigation-up.png" />
+                                 </image>
+                              </ImageView>
+                              <ImageView fitHeight="48.0" fitWidth="48.0" onMouseClicked="#SE_moveLeft" pickOnBounds="true" preserveRatio="true" GridPane.rowIndex="2">
+                                 <image>
+                                    <Image url="@image/navigation-left-1.png" />
+                                 </image>
+                              </ImageView>
+                              <ImageView fitHeight="48.0" fitWidth="48.0" onMouseClicked="#SE_moveRight" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.rowIndex="2">
+                                 <image>
+                                    <Image url="@image/navigation-right-1.png" />
+                                 </image>
+                              </ImageView>
+                              <ImageView fitHeight="48.0" fitWidth="48.0" onMouseClicked="#SE_moveDown" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                                 <image>
+                                    <Image url="@image/navigation-down.png" />
+                                 </image>
+                              </ImageView>
+                              <ImageView fitHeight="48.0" fitWidth="48.0" onMouseClicked="#SE_home" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                 <image>
+                                    <Image url="@image/house-2.png" />
+                                 </image>
+                              </ImageView>
+                              <ImageView fitHeight="48.0" fitWidth="48.0" onMouseClicked="#SE_expand" pickOnBounds="true" preserveRatio="true" GridPane.rowIndex="5">
+                                 <image>
+                                    <Image url="@image/expand-horizontal-3.png" />
+                                 </image>
+                              </ImageView>
+                              <ImageView fitHeight="48.0" fitWidth="48.0" onMouseClicked="#SE_shrink" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.rowIndex="5">
+                                 <image>
+                                    <Image url="@image/shrink-horizontal-3.png" />
+                                 </image>
+                              </ImageView>
+                              <RadioButton fx:id="rb_SE_HideLabels" mnemonicParsing="false" onAction="#SE_redraw" text="Hide Labels" translateX="10.0" GridPane.columnSpan="3" GridPane.rowIndex="7" />
+                              <RadioButton fx:id="rb_SE_ShowOriginal" mnemonicParsing="false" onAction="#SE_redraw" text="Show Original" translateX="10.0" GridPane.columnSpan="3" GridPane.rowIndex="8" />
+                              <ImageView fitHeight="48.0" fitWidth="48.0" onMouseClicked="#SE_amplitude_expand" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                                 <image>
+                                    <Image url="@image/expand-vertical-3.png" />
+                                 </image>
+                                 <GridPane.margin>
+                                    <Insets top="20.0" />
+                                 </GridPane.margin>
+                              </ImageView>
+                              <ImageView fitHeight="48.0" fitWidth="48.0" onMouseClicked="#SE_amplitude_shrink" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.rowIndex="6">
+                                 <image>
+                                    <Image url="@image/shrink-vertical-3.png" />
+                                 </image>
+                              </ImageView>
+                              <RadioButton fx:id="rb_SE_ShowArea" mnemonicParsing="false" onAction="#SE_redraw" text="Show Area" GridPane.columnSpan="2147483647" GridPane.rowIndex="9">
+                                 <GridPane.margin>
+                                    <Insets left="10.0" />
+                                 </GridPane.margin>
+                              </RadioButton>
+                              <RadioButton fx:id="rb_SE_colourArea" mnemonicParsing="false" onAction="#SE_redraw" text="Colour Area" GridPane.columnSpan="2147483647" GridPane.rowIndex="10">
+                                 <GridPane.margin>
+                                    <Insets bottom="30.0" left="30.0" />
+                                 </GridPane.margin>
+                              </RadioButton>
+                           </children>
+                        </GridPane>
+                        <Canvas fx:id="SE_canvas" height="500.0" width="500.0" />
+                     </children>
+                  </HBox>
+               </children>
+            </AnchorPane>
+         </content>
+      </TitledPane>
+  </panes>
+</Accordion>
